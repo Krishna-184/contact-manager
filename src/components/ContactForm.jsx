@@ -4,8 +4,6 @@ import { toast } from 'react-toastify'
 
 const ContactForm = ({setFormToggle,addContact,editData}) => {
 
-  
-
     const [contact, setContact] = useState({
         name:'',
         phone:''
@@ -17,7 +15,7 @@ const ContactForm = ({setFormToggle,addContact,editData}) => {
         toast.error('Name and Phone Number is required..');
         return
         
-      }else if (!contact.length <= 10){
+      }else if (!contact.length === 10){
         toast.error('10 digit are required... ')
         return
       }

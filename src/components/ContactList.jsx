@@ -10,12 +10,12 @@ import Searchbar from './Searchbar';
 import ContactCard from './ContactCard';
 import ContactForm from './ContactForm';
 
-const ContactList = ({formToggle,contacts,deleteContact,addContact,setFormToggle,editContact,editData}) => {
+const ContactList = ({formToggle,setSearchData,contacts,deleteContact,addContact,searchContact,setFormToggle,editContact,editData}) => {
   return (
     <main className="min-w-0 flex-1 rounded-2xl bg-white p-4 shadow-sm sm:p-6">
 
             {/* Search */}
-            <Searchbar/>
+            <Searchbar searchContact={searchContact} setSearchData={setSearchData}/>
 
             {/* New Contact Form */}
             {

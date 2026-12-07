@@ -1,5 +1,5 @@
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import ContactForm from "./components/ContactForm";
 import { nanoid } from "nanoid";
@@ -20,6 +20,8 @@ const ContactManager = () => {
     )
     
     const [editData, setEditData] = useState(null)
+    const [searchData, setSearchData] = useState(null)
+    
 
 
     const addContact = (data) => {
@@ -40,9 +42,6 @@ const ContactManager = () => {
       setContacts(arr);
     localStorage.setItem('contact',JSON.stringify(arr))
       }
-
-         
-
     }
 
     const deleteContact=(id)=>{
@@ -58,9 +57,30 @@ const ContactManager = () => {
 
       setEditData(data)
       setFormToggle(true)
-      
 
     }
+
+    const searchContact = () => {
+      
+      const filterData = contacts.filter((val)=>{
+        return val.name.toLowerCase().includes(searchData.toLowerCase())
+      })
+      
+      console.log('search contact is running=>',filterData);
+      
+      setContacts(filterData)
+      
+      
+    }
+    useEffect(()=>{
+      if(!searchData){
+        return
+      }
+      let Timeout=setTimeout(() => {
+        searchContact()
+      }, 700);
+      return ()=> clearTimeout(Timeout)
+    },[searchData])
     
 
   return (
@@ -77,7 +97,7 @@ const ContactManager = () => {
           <Sidebar/>
 
           {/* Contact Content */}
-          <ContactList formToggle={formToggle} setFormToggle={setFormToggle} contacts={contacts} addContact={addContact} deleteContact={deleteContact} editContact={editContact} editData={editData} />
+          <ContactList formToggle={formToggle} setSearchData={setSearchData} searchContact={searchContact} setFormToggle={setFormToggle} contacts={contacts} addContact={addContact} deleteContact={deleteContact} editContact={editContact} editData={editData} />
           
         </div>
       </div>
